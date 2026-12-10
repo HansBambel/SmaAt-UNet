@@ -80,6 +80,8 @@ The MSE that is reported in the paper is the `mse_pixel` one.
 
 Note that the calculation of the MSE has changed (in 89cac592b6df7dd358b1ac08e168763ed6d9524f) and is not dependent on the batch-size anymore. This will change the reported values of some metrics, but since this affects all compared models the key results stay the same.
 
+The HSS reported by earlier versions of this script was only half of the standard [Heidke skill score](https://en.wikipedia.org/wiki/Heidke_skill_score) because the factor 2 of the definition was missing. This is fixed now; HSS values printed by older versions have to be multiplied by 2 to be comparable. A perfect forecast now yields HSS = 1, a forecast without skill yields 0. The fix is covered by the tests in [tests/test_precipitation_metrics.py](tests/test_precipitation_metrics.py), which can be run with `python -m unittest discover -s tests -v`.
+
 ### Plots
 Example code for creating similar plots as in the paper can be found in [plot_examples.ipynb](plot_examples.ipynb).
 
