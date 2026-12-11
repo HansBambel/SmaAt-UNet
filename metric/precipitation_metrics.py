@@ -136,12 +136,17 @@ class PrecipitationMetrics(Metric):
             else torch.tensor(float("nan"))
         )
 
-        # Heidke Skill Score (HSS)
+        # Heidke Skill Score (HSS).
+        # HSS = (correct - expected_correct) / (total - expected_correct)
+        #     = 2 * (TP * TN - FN * FP) / ((TP + FN) * (FN + TN) + (TP + FP) * (FP + TN))
+        # The factor 2 is part of the definition (see e.g. WMO/WWRP verification
+        # guidelines): it normalises the score so that a perfect forecast yields
+        # HSS = 1 and a forecast with no skill at all yields HSS = 0.
         denom = (self.total_tp + self.total_fn) * (self.total_fn + self.total_tn) + (self.total_tp + self.total_fp) * (
             self.total_fp + self.total_tn
         )
         hss = (
-            ((self.total_tp * self.total_tn) - (self.total_fn * self.total_fp)) / denom
+            2 * ((self.total_tp * self.total_tn) - (self.total_fn * self.total_fp)) / denom
             if denom > 0
             else torch.tensor(float("nan"))
         )
